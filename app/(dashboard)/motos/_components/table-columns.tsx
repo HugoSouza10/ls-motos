@@ -1,9 +1,13 @@
 "use client";
 
+import type { ClienteOption } from "@/app/_data-access/cliente/get-clientes-options";
 import type { MotoDto } from "@/app/_data-access/moto/get-motos";
 import { ColumnDef } from "@tanstack/react-table";
+import MotoTableActions from "./moto-table-actions";
 
-export const motoTableColumns: ColumnDef<MotoDto>[] = [
+export const getMotoTableColumns = (
+  clientes: ClienteOption[],
+): ColumnDef<MotoDto>[] => [
   {
     accessorKey: "modelo",
     header: "Modelo",
@@ -28,6 +32,8 @@ export const motoTableColumns: ColumnDef<MotoDto>[] = [
   {
     id: "actions",
     header: "Ações",
-    cell: () => <span className="text-muted-foreground">—</span>,
+    cell: ({ row }) => (
+      <MotoTableActions moto={row.original} clientes={clientes} />
+    ),
   },
 ];

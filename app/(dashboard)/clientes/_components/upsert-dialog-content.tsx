@@ -28,7 +28,7 @@ import { Input } from "@/app/_components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2Icon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -41,7 +41,7 @@ const UpsertClientDialogContent = ({
   defaultValues,
   setDialogIsOpen,
 }: UpsertClientDialogContentProps) => {
-  const { execute: executeUpsertClient } = useAction(upsertClient, {
+  const { execute: executeUpsertClient, isPending } = useAction(upsertClient, {
     onSuccess: () => {
       toast.success("Cliente salvo com sucesso.");
       setDialogIsOpen(false);
@@ -67,6 +67,12 @@ const UpsertClientDialogContent = ({
       observacao: "",
     },
   });
+
+  useEffect(() => {
+    if (defaultValues) {
+      form.reset(defaultValues);
+    }
+  }, [defaultValues, form]);
 
   const onSubmit = (data: UpsertClientSchema) => {
     console.log("data", data);
@@ -226,10 +232,8 @@ const UpsertClientDialogContent = ({
                 Cancelar
               </Button>
             </DialogClose>
-            <Button type="submit" disabled={form.formState.isSubmitting}>
-              {form.formState.isSubmitting && (
-                <Loader2Icon className="animate-spin" size={16} />
-              )}
+            <Button type="submit" disabled={isPending}>
+              {isPending && <Loader2Icon className="animate-spin" size={16} />}
               Salvar
             </Button>
           </DialogFooter>

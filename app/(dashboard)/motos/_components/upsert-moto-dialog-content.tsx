@@ -24,6 +24,7 @@ import {
 import { Input } from "@/app/_components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAction } from "next-safe-action/hooks";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -56,6 +57,14 @@ const UpsertMotoDialogContent = ({
     },
   });
 
+  useEffect(() => {
+    if (defaultValues) {
+      form.reset(defaultValues);
+    }
+  }, [defaultValues, form]);
+
+  const isEditing = Boolean(defaultValues?.id);
+
   const clienteOptions = clientes.map((cliente) => ({
     value: cliente.id,
     label: cliente.nome,
@@ -63,7 +72,11 @@ const UpsertMotoDialogContent = ({
 
   const { execute: executeUpsertMoto, isExecuting } = useAction(upsertMoto, {
     onSuccess: () => {
-      toast.success("Moto cadastrada com sucesso.");
+      toast.success(
+        isEditing
+          ? "Moto atualizada com sucesso."
+          : "Moto cadastrada com sucesso.",
+      );
       onSuccess?.();
     },
     onError: ({ error }) => {
@@ -80,9 +93,12 @@ const UpsertMotoDialogContent = ({
   return (
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>Criar Nova Moto</DialogTitle>
+        <DialogTitle>
+          {isEditing ? "Editar Moto" : "Criar Nova Moto"}
+        </DialogTitle>
         <DialogDescription>
-          Preencha os campos abaixo para criar uma nova moto.
+          Preencha os campos abaixo para {isEditing ? "editar" : "criar"} a
+          moto.
         </DialogDescription>
       </DialogHeader>
 

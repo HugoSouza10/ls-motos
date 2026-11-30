@@ -5,10 +5,9 @@ import Header, {
   HeaderSubtitle,
   HeaderTitle,
 } from "../../_components/header";
-import { DataTable } from "../../_components/ui/data-table";
 import { getMotos } from "../../_data-access/moto/get-motos";
 import CreateMotoButton from "./_components/create-moto-button";
-import { motoTableColumns } from "./_components/table-columns";
+import MotosTable from "./_components/motos-table";
 
 const MotosPage = async () => {
   const [motos, clientes] = await Promise.all([
@@ -24,10 +23,10 @@ const MotosPage = async () => {
           <HeaderTitle>Motos</HeaderTitle>
         </HeaderLeft>
         <HeaderRight>
-          <CreateMotoButton clientes={clientes}/>
+          <CreateMotoButton clientes={clientes} />
         </HeaderRight>
       </Header>
-      <DataTable columns={motoTableColumns} data={motos} />
+      <MotosTable motos={motos} clientes={clientes} />
     </div>
   );
 };

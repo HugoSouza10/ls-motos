@@ -1,7 +1,12 @@
 import "server-only";
 import { db } from "@/app/_lib/prisma";
 
-export const getClientesOptions = async () => {
+export interface ClienteOption {
+  id: string;
+  nome: string;
+}
+
+export const getClientesOptions = async (): Promise<ClienteOption[]> => {
   return db.cliente.findMany({
     select: {
       id: true,
