@@ -19,13 +19,16 @@ const CreateMotoButton = ({ clientes }: CreateMotoButtonProps) => {
 
   return (
     <Dialog open={dialogIsOpen} onOpenChange={setDialogIsOpen}>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button className="gap-2">
           <PlusIcon size={20} />
           Nova Moto
         </Button>
       </DialogTrigger>
-      <UpsertMotoDialogContent clientes={clientes} />
+      <UpsertMotoDialogContent
+        clientes={clientes}
+        onSuccess={() => setDialogIsOpen(false)}
+      />
     </Dialog>
   );
 };

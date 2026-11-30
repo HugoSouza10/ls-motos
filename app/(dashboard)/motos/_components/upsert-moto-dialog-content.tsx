@@ -1,5 +1,6 @@
 "use client";
 
+import { upsertMoto } from "@/app/_actions/client/upsert-moto";
 import {
   type UpsertMotoSchema,
   upsertMotoSchema,
@@ -22,7 +23,9 @@ import {
 } from "@/app/_components/ui/form";
 import { Input } from "@/app/_components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useAction } from "next-safe-action/hooks";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 interface UpsertMotoDialogContentProps {
   defaultValues?: UpsertMotoSchema;
@@ -30,16 +33,18 @@ interface UpsertMotoDialogContentProps {
     id: string;
     nome: string;
   }[];
+  onSuccess?: () => void;
 }
 
 const UpsertMotoDialogContent = ({
   defaultValues,
   clientes,
+  onSuccess,
 }: UpsertMotoDialogContentProps) => {
   // Criar o formulário com react-hook-form e zod
   const form = useForm<UpsertMotoSchema>({
     shouldUnregister: true,
-    resolver: zodResolver(upsertMotoSchema),
+    resolver: zodResolver(upsertMotoSchema, undefined, { raw: true }),
     defaultValues: defaultValues ?? {
       clienteId: "",
       modelo: "",
@@ -55,7 +60,20 @@ const UpsertMotoDialogContent = ({
     value: cliente.id,
     label: cliente.nome,
   }));
+
+  const { execute: executeUpsertMoto, isExecuting } = useAction(upsertMoto, {
+    onSuccess: () => {
+      toast.success("Moto cadastrada com sucesso.");
+      onSuccess?.();
+    },
+    onError: ({ error }) => {
+      toast.error(
+        error.serverError ?? "Verifique os dados informados e tente novamente.",
+      );
+    },
+  });
   const onSubmit = (data: UpsertMotoSchema) => {
+    executeUpsertMoto(data);
     console.log(data);
   };
 
@@ -187,7 +205,9 @@ const UpsertMotoDialogContent = ({
             />
           </div>
 
-          <Button type="submit">Salvar Moto</Button>
+          <Button type="submit" disabled={isExecuting}>
+            {isExecuting ? "Salvando..." : "Salvar moto"}
+          </Button>
         </form>
       </Form>
     </DialogContent>
