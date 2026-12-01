@@ -86,8 +86,10 @@ const UpsertMotoDialogContent = ({
     },
   });
   const onSubmit = (data: UpsertMotoSchema) => {
-    executeUpsertMoto(data);
-    console.log(data);
+    executeUpsertMoto({
+      ...data,
+      id: defaultValues?.id,
+    });
   };
 
   return (
