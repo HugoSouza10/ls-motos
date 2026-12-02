@@ -80,6 +80,7 @@ model Moto {
 // enquanto existir alguma OS vinculada a ela.
 model OrdemServico {
   id              String             @id @default(uuid())
+  numero       Int      @unique @default(autoincrement())
   motoId          String
   problema        String
   status          StatusOrdemServico @default(ABERTA)

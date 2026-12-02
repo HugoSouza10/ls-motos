@@ -26,10 +26,10 @@ const Sidebar = () => {
           Motos
         </SidebarButton>
 
-        <Button variant="ghost" className="justify-start gap-2" disabled>
+        <SidebarButton href="/ordens-servico">
           <ShoppingBasketIcon size={20} />
           Abrir O.S
-        </Button>
+        </SidebarButton>
       </div>
     </div>
   );
