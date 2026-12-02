@@ -119,6 +119,7 @@ const UpsertMotoDialogContent = ({
                   <FormControl>
                     <Combobox
                       placeholder="Selecione um cliente"
+                      disabled={isEditing}
                       options={clienteOptions}
                       {...field}
                     />
